@@ -1,2 +1,3 @@
-# personal-website-with-downloads-and-wallpapers-sections
-Exported from Caffeine project: Personal website with Downloads and Wallpapers sections
+## Personal website with Downloads and Wallpapers sections
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

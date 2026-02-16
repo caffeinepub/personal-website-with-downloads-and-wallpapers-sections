@@ -1,0 +1,149 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-responsive-personal-website-with-a-top-navigation-and-routes-pages-for-home-downloads-wallpapers-and-about-this-website-all-user-facing-text-must-be-in-english",
+      "featureTitle": "Create a responsive personal website with a top navigation and routes/pages for: Home, Downloads, Wallpapers, and About (this website). All user-facing text must be in English.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/SiteHeader.tsx",
+        "frontend/src/components/layout/SiteLayout.tsx",
+        "frontend/src/main.tsx",
+        "frontend/src/pages/AboutPage.tsx",
+        "frontend/src/pages/DownloadsPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/WallpapersPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-downloads-section-to-display-a-list-of-downloadable-items-with-title-short-description-file-link-url-and-an-optional-version-tag-each-item-must-have-a-clear-download-open-button-that-opens-the-url-in-a-new-tab",
+      "featureTitle": "Implement the Downloads section to display a list of downloadable items with: title, short description, file/link URL, and an optional version tag. Each item must have a clear download/open button that opens the URL in a new tab.",
+      "files": [
+        "frontend/src/components/downloads/DownloadsList.tsx",
+        "frontend/src/components/states/EmptyState.tsx",
+        "frontend/src/pages/DownloadsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-wallpapers-section-as-a-gallery-grid-clicking-a-wallpaper-opens-a-detail-view-modal-or-dedicated-page-with-a-larger-preview-and-a-download-button-for-the-image-file",
+      "featureTitle": "Implement the Wallpapers section as a gallery grid. Clicking a wallpaper opens a detail view (modal or dedicated page) with a larger preview and a download button for the image file.",
+      "files": [
+        "frontend/src/components/wallpapers/WallpaperDetailDialog.tsx",
+        "frontend/src/components/wallpapers/WallpapersGrid.tsx",
+        "frontend/src/pages/WallpapersPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-simple-content-driven-about-page-describing-that-this-is-the-user-s-personal-website-with-sections-for-about-this-website-downloads-and-wallpapers",
+      "featureTitle": "Add a simple content-driven About page describing that this is the user's personal website, with sections for: 'About This Website', 'Downloads', and 'Wallpapers'.",
+      "files": [
+        "frontend/src/pages/AboutPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-lightweight-backend-data-model-in-the-single-motoko-actor-to-serve-the-lists-of-downloads-and-wallpapers-metadata-such-as-title-description-url-createdat-provide-query-methods-to-fetch-lists-for-the-frontend",
+      "featureTitle": "Add a lightweight backend data model in the single Motoko actor to serve the lists of downloads and wallpapers (metadata such as title/description/url/createdAt). Provide query methods to fetch lists for the frontend.",
+      "files": [
+        "frontend/src/hooks/useDownloads.ts",
+        "frontend/src/hooks/useWallpapers.ts",
+        "frontend/src/pages/DownloadsPage.tsx",
+        "frontend/src/pages/WallpapersPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-choose-and-apply-one-coherent-visual-theme-across-the-site-colors-typography-spacing-components-suitable-for-a-personal-portfolio-downloads-site-do-not-use-a-blue-purple-default-theme",
+      "featureTitle": "Choose and apply one coherent visual theme across the site (colors, typography, spacing, components) suitable for a personal portfolio/downloads site. Do not use a blue/purple default theme.",
+      "files": [
+        "frontend/src/components/layout/SiteLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-the-required-generated-images-as-static-assets-under-frontend-public-assets-generated-and-use-them-in-the-ui-logo-in-header-hero-banner-on-home-sample-wallpapers-in-wallpapers-gallery",
+      "featureTitle": "Add the required generated images as static assets under `frontend/public/assets/generated` and use them in the UI (logo in header; hero/banner on Home; sample wallpapers in Wallpapers gallery).",
+      "files": [
+        "frontend/src/components/layout/SiteHeader.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/WallpapersPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "frontend/src/index.css": "Global styles with warm neutral OKLCH color palette featuring amber accents for light and dark modes, avoiding blue/purple themes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with custom color tokens, Inter font family, and refined spacing/shadow utilities for a cohesive design system.",
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup defining routes for Home, Downloads, Wallpapers, and About pages.",
+  "frontend/src/components/layout/SiteLayout.tsx": "Root layout component that wraps all pages with header, main content area, and footer using Outlet for nested routes.",
+  "frontend/src/components/layout/SiteHeader.tsx": "Responsive header with logo, desktop navigation, and mobile sheet menu that highlights the current active route.",
+  "frontend/src/components/layout/SiteFooter.tsx": "Footer component with copyright notice and Caffeine.ai attribution link including proper UTM tracking parameters.",
+  "frontend/src/pages/HomePage.tsx": "Landing page featuring hero section with banner image, call-to-action buttons, and three feature cards linking to main sections.",
+  "frontend/src/pages/DownloadsPage.tsx": "Downloads page that fetches and displays download items from backend with loading, error, and empty states.",
+  "frontend/src/pages/WallpapersPage.tsx": "Wallpapers gallery page with grid layout, detail dialog, and fallback to generated assets when backend returns no data.",
+  "frontend/src/pages/AboutPage.tsx": "About page with three informational cards describing the website, downloads section, and wallpapers section.",
+  "frontend/src/components/downloads/DownloadsList.tsx": "Grid component rendering download cards with title, description, date, and external link button.",
+  "frontend/src/components/wallpapers/WallpapersGrid.tsx": "Responsive grid of wallpaper thumbnails with hover effects that trigger detail dialog on click.",
+  "frontend/src/components/wallpapers/WallpaperDetailDialog.tsx": "Modal dialog displaying full wallpaper preview with download functionality and metadata.",
+  "frontend/src/components/states/EmptyState.tsx": "Reusable empty state component with icon, title, and description for lists with no data.",
+  "frontend/src/hooks/useDownloads.ts": "React Query hook for fetching downloads list from backend actor with proper loading states.",
+  "frontend/src/hooks/useWallpapers.ts": "React Query hook for fetching wallpapers list from backend actor with proper loading states."
+}

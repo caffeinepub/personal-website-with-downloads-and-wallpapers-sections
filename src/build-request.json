@@ -1,0 +1,166 @@
+{
+  "kind": "build_request",
+  "title": "Personal website with Downloads and Wallpapers sections",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a responsive personal website with a top navigation and routes/pages for: Home, Downloads, Wallpapers, and About (this website). All user-facing text must be in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a Website for Other Downloads, My Wallpapers and This Website. That's My Own Website. Create."
+        ]
+      },
+      "acceptanceCriteria": [
+        "A visible header/nav allows navigation to Home, Downloads, Wallpapers, and About pages.",
+        "All pages render without errors on mobile and desktop widths.",
+        "All labels/headings/descriptions are in English."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement the Downloads section to display a list of downloadable items with: title, short description, file/link URL, and an optional version tag. Each item must have a clear download/open button that opens the URL in a new tab.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a Website for Other Downloads..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Downloads page shows a list/grid of download cards with title + description + button.",
+        "Clicking a download button opens the configured URL in a new browser tab.",
+        "If no items exist yet, show an English empty-state message explaining how to add items (e.g., via a simple JSON/seed list or future admin)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement the Wallpapers section as a gallery grid. Clicking a wallpaper opens a detail view (modal or dedicated page) with a larger preview and a download button for the image file.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "...My Wallpapers..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Wallpapers page displays a responsive grid of wallpaper thumbnails.",
+        "Selecting a wallpaper shows a larger preview.",
+        "A download button downloads the wallpaper image file.",
+        "If no wallpapers exist yet, show an English empty-state message."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a simple content-driven About page describing that this is the user's personal website, with sections for: 'About This Website', 'Downloads', and 'Wallpapers'.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "...and This Website. That's My Own Website."
+        ]
+      },
+      "acceptanceCriteria": [
+        "About page contains the three sections with clear headings in English.",
+        "Content is readable and laid out consistently with the rest of the site."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add a lightweight backend data model in the single Motoko actor to serve the lists of downloads and wallpapers (metadata such as title/description/url/createdAt). Provide query methods to fetch lists for the frontend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a Website for Other Downloads, My Wallpapers..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes query endpoints to list downloads and list wallpapers.",
+        "Frontend loads downloads and wallpapers from the backend and renders them.",
+        "App still works after canister redeploy in a fresh environment (data can start seeded or empty, but endpoints must function)."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Choose and apply one coherent visual theme across the site (colors, typography, spacing, components) suitable for a personal portfolio/downloads site. Do not use a blue/purple default theme.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI uses a consistent theme (e.g., neutral dark with accent color, or warm light theme) across all pages.",
+        "Buttons, cards, typography, and spacing look consistent across Home/Downloads/Wallpapers/About.",
+        "No blue/purple as the primary theme colors."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add the required generated images as static assets under `frontend/public/assets/generated` and use them in the UI (logo in header; hero/banner on Home; sample wallpapers in Wallpapers gallery).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under `frontend/public/assets/generated`.",
+        "Header displays the generated logo image.",
+        "Home page displays the generated hero/banner image.",
+        "Wallpapers page includes the generated sample wallpapers in the gallery (at least until user replaces them with their own)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (no additional backend services).",
+    "Do not edit files under `frontend/src/components/ui` (compose them instead).",
+    "Do not edit any paths listed as immutable by the system context (compose/extend elsewhere)."
+  ],
+  "nonGoals": [
+    "User authentication / Internet Identity login.",
+    "Admin dashboard for uploading files directly into the canister.",
+    "Real-time features (chat, websockets, live updates).",
+    "External databases or third-party CMS integrations."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal personal site logo mark, monochrome on transparent background (site-logo.dim_512x512.png)",
+      "Wide homepage hero/banner background, abstract modern pattern, dark neutral palette (home-hero.dim_1600x600.png)",
+      "Abstract wallpaper image, high-contrast, suitable for desktop background (wallpaper-01.dim_1920x1080.png)",
+      "Abstract wallpaper image, high-contrast, suitable for desktop background (wallpaper-02.dim_1920x1080.png)",
+      "Abstract wallpaper image, high-contrast, suitable for desktop background (wallpaper-03.dim_1920x1080.png)",
+      "Abstract wallpaper image, high-contrast, suitable for desktop background (wallpaper-04.dim_1920x1080.png)",
+      "Abstract wallpaper image, high-contrast, suitable for desktop background (wallpaper-05.dim_1920x1080.png)",
+      "Abstract wallpaper image, high-contrast, suitable for desktop background (wallpaper-06.dim_1920x1080.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [
+      "Build a personal website that showcases downloads and a wallpaper gallery."
+    ],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for user-facing text."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

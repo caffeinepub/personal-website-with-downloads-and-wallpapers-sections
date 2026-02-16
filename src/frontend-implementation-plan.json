@@ -1,0 +1,255 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Personal website (Home, Downloads, Wallpapers, About) with backend-fed lists and generated assets",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Add responsive site layout with top navigation and routes for Home, Downloads, Wallpapers, and About (English-only UI text).",
+      "acceptanceCriteria": [
+        "A visible header/nav allows navigation to Home, Downloads, Wallpapers, and About pages.",
+        "All pages render without errors on mobile and desktop widths.",
+        "All labels/headings/descriptions are in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main app shell with a responsive header navigation and client-side routing to Home, Downloads, Wallpapers, and About pages; keep all user-facing text in English. Use shadcn-ui composed components (e.g., Button, NavigationMenu) for consistent navigation elements; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "create",
+          "description": "Create a reusable layout component that renders the header (with logo) and a content container for routed pages. Use shadcn-ui composed components (e.g., Card for header container, Separator) to keep styling consistent; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteHeader.tsx",
+          "operation": "create",
+          "description": "Create a responsive header that includes the generated logo image and navigation links to all required pages. Use shadcn-ui composed components (e.g., Button for nav links on mobile, Sheet/DropdownMenu for a compact menu if needed) without modifying `frontend/src/components/ui`; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the Home page component and ensure it is routed from the main app; include an English hero section that will later display the generated banner image (wired in REQ-7)."
+        },
+        {
+          "path": "frontend/src/pages/DownloadsPage.tsx",
+          "operation": "create",
+          "description": "Create the Downloads page component and ensure it is routed from the main app (list rendering wired in REQ-2/REQ-5)."
+        },
+        {
+          "path": "frontend/src/pages/WallpapersPage.tsx",
+          "operation": "create",
+          "description": "Create the Wallpapers page component and ensure it is routed from the main app (gallery + detail view wired in REQ-3/REQ-5)."
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "create",
+          "description": "Create the About page component and ensure it is routed from the main app (content wired in REQ-4)."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Update the app bootstrap to ensure the newly created App routing/layout is used consistently (keep existing providers such as React Query; no authentication flows added)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement Downloads page list UI with title/description/url and optional version tag, with a button opening in a new tab and an empty state.",
+      "acceptanceCriteria": [
+        "Downloads page shows a list/grid of download cards with title + description + button.",
+        "Clicking a download button opens the configured URL in a new browser tab.",
+        "If no items exist yet, show an English empty-state message explaining how to add items (e.g., via a simple JSON/seed list or future admin)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DownloadsPage.tsx",
+          "operation": "modify",
+          "description": "Render downloads as a responsive list/grid of cards with English labels, including title, short description, optional version tag (when present), and a clear Download/Open button that opens the item URL in a new tab (with safe link attributes). Use shadcn-ui composed components (e.g., Card, Badge, Button) for consistent presentation; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/downloads/DownloadsList.tsx",
+          "operation": "create",
+          "description": "Add a dedicated DownloadsList component that accepts download items and handles layout, empty state, and card rendering. Use shadcn-ui composed components (Card/Badge/Button) for consistent UI; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/states/EmptyState.tsx",
+          "operation": "create",
+          "description": "Create a small reusable English empty-state component for list/gallery pages (Downloads/Wallpapers). Use shadcn-ui composed components (e.g., Card) for consistent styling; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement Wallpapers gallery grid with thumbnail cards and a detail view (modal or page) including a larger preview and download button, plus empty state.",
+      "acceptanceCriteria": [
+        "Wallpapers page displays a responsive grid of wallpaper thumbnails.",
+        "Selecting a wallpaper shows a larger preview.",
+        "A download button downloads the wallpaper image file.",
+        "If no wallpapers exist yet, show an English empty-state message."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/WallpapersPage.tsx",
+          "operation": "modify",
+          "description": "Render a responsive wallpaper gallery grid of thumbnails. Clicking a thumbnail opens a detail view showing a larger preview and a download button for the image file, with an English empty state when no wallpapers exist. Use shadcn-ui composed components (e.g., Card for tiles, Dialog for modal detail, Button for download) without modifying `frontend/src/components/ui`; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/wallpapers/WallpapersGrid.tsx",
+          "operation": "create",
+          "description": "Add a WallpapersGrid component to display responsive thumbnail tiles and handle click selection. Use shadcn-ui composed components (Card) for consistent styling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/wallpapers/WallpaperDetailDialog.tsx",
+          "operation": "create",
+          "description": "Add a dialog-based detail view component that shows a larger wallpaper preview, title/description, and a download button that triggers download of the image URL. Use shadcn-ui composed components (Dialog, Button) for the modal; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add a content-driven About page with sections: About This Website, Downloads, and Wallpapers.",
+      "acceptanceCriteria": [
+        "About page contains the three sections with clear headings in English.",
+        "Content is readable and laid out consistently with the rest of the site."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "modify",
+          "description": "Implement the About page content with three English sections: 'About This Website', 'Downloads', and 'Wallpapers', laid out consistently with the site theme. Use shadcn-ui composed components (e.g., Card, Separator) for readable sections; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Load downloads and wallpapers from the backend interface and render them in the Downloads and Wallpapers pages (with graceful empty/loading/error states).",
+      "acceptanceCriteria": [
+        "Backend exposes query endpoints to list downloads and list wallpapers.",
+        "Frontend loads downloads and wallpapers from the backend and renders them.",
+        "App still works after canister redeploy in a fresh environment (data can start seeded or empty, but endpoints must function)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/backendClient.ts",
+          "operation": "create",
+          "description": "Create a small frontend client wrapper around the existing generated backend interface (per `frontend/src/backend.d.ts`) to fetch downloads and wallpapers lists for UI consumption. Leverage the core-infrastructure wiring for backend connection/configuration; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useDownloads.ts",
+          "operation": "create",
+          "description": "Add a React Query hook to load the downloads list from the backend client, returning loading/error/empty-friendly state for the Downloads UI. Uses QueryClient already present in the app bootstrap."
+        },
+        {
+          "path": "frontend/src/hooks/useWallpapers.ts",
+          "operation": "create",
+          "description": "Add a React Query hook to load the wallpapers list from the backend client, returning loading/error/empty-friendly state for the Wallpapers UI. Uses QueryClient already present in the app bootstrap."
+        },
+        {
+          "path": "frontend/src/pages/DownloadsPage.tsx",
+          "operation": "modify",
+          "description": "Wire the Downloads page to load data via the new React Query hook, rendering loading and error messaging in English, and reusing the empty-state behavior when the backend returns no items. Use shadcn-ui composed components (e.g., Skeleton, Alert) as available to present loading/error states; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/WallpapersPage.tsx",
+          "operation": "modify",
+          "description": "Wire the Wallpapers page to load data via the new React Query hook, rendering loading and error messaging in English, and reusing the empty-state behavior when the backend returns no items. Use shadcn-ui composed components (e.g., Skeleton, Alert) as available to present loading/error states; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a coherent non-blue/non-purple visual theme (colors, typography, spacing) across all pages and components.",
+      "acceptanceCriteria": [
+        "UI uses a consistent theme (e.g., neutral dark with accent color, or warm light theme) across all pages.",
+        "Buttons, cards, typography, and spacing look consistent across Home/Downloads/Wallpapers/About.",
+        "No blue/purple as the primary theme colors."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create the global stylesheet that defines the site theme tokens (Tailwind/shadcn CSS variables) using a neutral dark (or warm light) palette with a non-blue/non-purple accent (e.g., amber/olive). Ensure typography/spacing defaults are consistent across pages. Use shadcn-ui theming conventions without editing `frontend/src/components/ui`; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions only as needed to support the chosen neutral/accent palette and consistent container spacing (no blue/purple primary). Keep compatibility with shadcn-ui token usage and existing plugins; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Ensure the layout applies consistent page container width, padding, and typographic rhythm across all routed pages using Tailwind utilities and composed shadcn-ui components; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add required generated images under frontend/public/assets/generated and wire them into the UI (logo, home hero, and sample wallpapers).",
+      "acceptanceCriteria": [
+        "Generated images exist under `frontend/public/assets/generated`.",
+        "Header displays the generated logo image.",
+        "Home page displays the generated hero/banner image.",
+        "Wallpapers page includes the generated sample wallpapers in the gallery (at least until user replaces them with their own)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/site-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated image asset at `frontend/public/assets/generated/site-logo.dim_512x512.png` for use as the site logo in the header."
+        },
+        {
+          "path": "frontend/public/assets/generated/home-hero.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add the generated image asset at `frontend/public/assets/generated/home-hero.dim_1600x600.png` for use as the Home page hero/banner."
+        },
+        {
+          "path": "frontend/public/assets/generated/wallpaper-01.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated sample wallpaper image asset at `frontend/public/assets/generated/wallpaper-01.dim_1920x1080.png` for initial gallery content."
+        },
+        {
+          "path": "frontend/public/assets/generated/wallpaper-02.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated sample wallpaper image asset at `frontend/public/assets/generated/wallpaper-02.dim_1920x1080.png` for initial gallery content."
+        },
+        {
+          "path": "frontend/public/assets/generated/wallpaper-03.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated sample wallpaper image asset at `frontend/public/assets/generated/wallpaper-03.dim_1920x1080.png` for initial gallery content."
+        },
+        {
+          "path": "frontend/public/assets/generated/wallpaper-04.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated sample wallpaper image asset at `frontend/public/assets/generated/wallpaper-04.dim_1920x1080.png` for initial gallery content."
+        },
+        {
+          "path": "frontend/public/assets/generated/wallpaper-05.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated sample wallpaper image asset at `frontend/public/assets/generated/wallpaper-05.dim_1920x1080.png` for initial gallery content."
+        },
+        {
+          "path": "frontend/public/assets/generated/wallpaper-06.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated sample wallpaper image asset at `frontend/public/assets/generated/wallpaper-06.dim_1920x1080.png` for initial gallery content."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Wire `frontend/public/assets/generated/site-logo.dim_512x512.png` into the header as the site logo image (with accessible alt text in English). Use composed shadcn-ui components as needed; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Wire `frontend/public/assets/generated/home-hero.dim_1600x600.png` into the Home page hero/banner area (with accessible alt text in English) and ensure it remains responsive. Use composed shadcn-ui components (e.g., Card) for framing if desired; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/WallpapersPage.tsx",
+          "operation": "modify",
+          "description": "Ensure the Wallpapers gallery includes the generated sample wallpaper assets (`frontend/public/assets/generated/wallpaper-01.dim_1920x1080.png` through `frontend/public/assets/generated/wallpaper-06.dim_1920x1080.png`) as initial items when backend returns empty, while still preferring backend-provided wallpapers when available. Use composed shadcn-ui components for consistent rendering; verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

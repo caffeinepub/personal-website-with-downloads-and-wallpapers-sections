@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Create a personal website featuring downloads, wallpapers, and site content.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal personal site logo mark, monochrome on transparent background (site-logo.dim_512x512.png)\n- Wide homepage hero/banner background, abstract modern pattern, dark neutral palette (home-hero.dim_1600x600.png)\n- Abstract wallpaper image, high-contrast, suitable for desktop background (wallpaper-01.dim_1920x1080.png)\n- Abstract wallpaper image, high-contrast, suitable for desktop background (wallpaper-02.dim_1920x1080.png)\n- Abstract wallpaper image, high-contrast, suitable for desktop background (wallpaper-03.dim_1920x1080.png)\n- Abstract wallpaper image, high-contrast, suitable for desktop background (wallpaper-04.dim_1920x1080.png)\n- Abstract wallpaper image, high-contrast, suitable for desktop background (wallpaper-05.dim_1920x1080.png)\n- Abstract wallpaper image, high-contrast, suitable for desktop background (wallpaper-06.dim_1920x1080.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-personal-website-with-a-top-navigation-and-routes-pages-for-home-downloads-wallpapers-and-about-this-website-all-user-facing-text-must-be-in-english",
+      "title": "Create a responsive personal website with a top navigation and routes/pages for: Home, Downloads, Wallpapers, and About (this website). All user-facing text must be in English.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-downloads-section-to-display-a-list-of-downloadable-items-with-title-short-description-file-link-url-and-an-optional-version-tag-each-item-must-have-a-clear-download-open-button-that-opens-the-url-in-a-new-tab",
+      "title": "Implement the Downloads section to display a list of downloadable items with: title, short description, file/link URL, and an optional version tag. Each item must have a clear download/open button that opens the URL in a new tab.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-wallpapers-section-as-a-gallery-grid-clicking-a-wallpaper-opens-a-detail-view-modal-or-dedicated-page-with-a-larger-preview-and-a-download-button-for-the-image-file",
+      "title": "Implement the Wallpapers section as a gallery grid. Clicking a wallpaper opens a detail view (modal or dedicated page) with a larger preview and a download button for the image file.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simple-content-driven-about-page-describing-that-this-is-the-user-s-personal-website-with-sections-for-about-this-website-downloads-and-wallpapers",
+      "title": "Add a simple content-driven About page describing that this is the user's personal website, with sections for: 'About This Website', 'Downloads', and 'Wallpapers'.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-lightweight-backend-data-model-in-the-single-motoko-actor-to-serve-the-lists-of-downloads-and-wallpapers-metadata-such-as-title-description-url-createdat-provide-query-methods-to-fetch-lists-for-the-frontend",
+      "title": "Add a lightweight backend data model in the single Motoko actor to serve the lists of downloads and wallpapers (metadata such as title/description/url/createdAt). Provide query methods to fetch lists for the frontend.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-choose-and-apply-one-coherent-visual-theme-across-the-site-colors-typography-spacing-components-suitable-for-a-personal-portfolio-downloads-site-do-not-use-a-blue-purple-default-theme",
+      "title": "Choose and apply one coherent visual theme across the site (colors, typography, spacing, components) suitable for a personal portfolio/downloads site. Do not use a blue/purple default theme.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-required-generated-images-as-static-assets-under-frontend-public-assets-generated-and-use-them-in-the-ui-logo-in-header-hero-banner-on-home-sample-wallpapers-in-wallpapers-gallery",
+      "title": "Add the required generated images as static assets under `frontend/public/assets/generated` and use them in the UI (logo in header; hero/banner on Home; sample wallpapers in Wallpapers gallery).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build a personal website that includes sections for other downloads, wallpapers, and general site pages/content.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Personal website with Downloads and Wallpapers sections",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

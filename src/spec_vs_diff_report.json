@@ -1,0 +1,86 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-16T05:17:37.517Z",
+  "summary": "Core site structure is implemented (routes/pages, header nav, themed UI, downloads list UI, wallpapers gallery with modal). However, some BuildRequest acceptance criteria are not met (Downloads version tag, Downloads empty-state guidance, Wallpapers empty-state behavior). The diff also adds Internet Identity/auth-related code and extra backend endpoints not requested.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Downloads items must include an optional version tag and display it when present.",
+      "reason": "The backend Download type and seed data have no version field, and the DownloadsList UI only shows id/title/description/date/url.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/downloads/DownloadsList.tsx"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "If no download items exist, show an English empty-state message explaining how to add items (e.g., via JSON/seed list or future admin).",
+      "reason": "The empty state message only says to check back later and does not explain how to add items.",
+      "evidence": [
+        "frontend/src/pages/DownloadsPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "If no wallpapers exist yet, show an English empty-state message.",
+      "reason": "The page always falls back to a hardcoded non-empty FALLBACK_WALLPAPERS list when the backend returns an empty list, making the empty-state branch effectively unreachable when the backend has no wallpapers.",
+      "evidence": [
+        "frontend/src/pages/WallpapersPage.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity (authentication) provider and identity-aware actor creation via AuthClient/DelegationIdentity.",
+      "reason": "The BuildRequest explicitly lists user authentication / Internet Identity login as a non-goal, yet the diff adds an InternetIdentityProvider hook and uses it to create actors.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/main.tsx"
+      ]
+    },
+    {
+      "description": "Additional backend query endpoints beyond listing downloads and wallpapers (sorting endpoints and find-by-id endpoints).",
+      "reason": "REQ-5 only asks for query methods to fetch lists; the diff adds getOldestDownloads, getNewestWallpapers, findDownloadById, and findWallpapersById.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Footer attribution/link to caffeine.ai.",
+      "reason": "Not requested in the BuildRequest and adds an external referral link in the UI.",
+      "evidence": [
+        "frontend/src/components/layout/SiteFooter.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/downloads/DownloadsList.tsx",
+    "frontend/src/components/layout/SiteFooter.tsx",
+    "frontend/src/components/layout/SiteHeader.tsx",
+    "frontend/src/components/layout/SiteLayout.tsx",
+    "frontend/src/components/states/EmptyState.tsx",
+    "frontend/src/components/wallpapers/WallpaperDetailDialog.tsx",
+    "frontend/src/components/wallpapers/WallpapersGrid.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useDownloads.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useWallpapers.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AboutPage.tsx",
+    "frontend/src/pages/DownloadsPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/WallpapersPage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
